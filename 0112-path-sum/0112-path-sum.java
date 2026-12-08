@@ -14,24 +14,20 @@
  * }
  */
 class Solution {
-    boolean flag = false;
-    void find(TreeNode root, int targetSum){
+    boolean find(TreeNode root, int targetSum){
         if(root == null)
-            return;
+            return false;
         targetSum -= root.val;
         if(root.left == null && root.right == null){
             if(targetSum == 0)
-                flag = true;
+                return true;
         }
         
-        find(root.left,targetSum);
+        return find(root.left,targetSum) ||
         find(root.right, targetSum);
     }
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        if(root == null)
-            return false;
-        
-        find(root,targetSum);
-        return flag;
+        return find(root,targetSum);
+
     }
 }
