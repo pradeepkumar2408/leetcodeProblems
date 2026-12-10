@@ -46,9 +46,10 @@ class Solution {
        
 
         TrieNode current = root;
+         boolean[][] vis = new boolean[m][n];
         for(int i = 0; i < m; i++){
             for(int j = 0; j < n; j++){
-                boolean[][] vis = new boolean[m][n];
+               
                 int index = board[i][j] - 'a';
                 if(current.children[index] != null && !vis[i][j]){
                     dfs(i, j, current.children[index], board, vis, String.valueOf((char)(index + 'a')), m , n);
